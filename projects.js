@@ -81,6 +81,12 @@ window.PROJECTS=[
  built:"A Home Screen app for iPhone and Android, hosted on GitHub Pages and launched before the 2026 NFL season. All data and rules (player identity, wager caps, kickoff locks, bankroll limits, grading) live in a Google Apps Script backend that checks each player's private link on every request, so the public app files hold no secrets. Firebase sends push notifications, and a Firebase-powered league chat is being added.",
  impact:"Keeps a group of busy friends engaged week to week. Three players this season, expanding to 8 to 10 for 2027.",
  plain:"A phone app for our football league's friendly betting game. It tracks everyone's picks and pretend bankroll, locks bets at kickoff, and scores the results automatically."},
+{t:"QC Agent",c:"Personal",s:3,m:11.55,wip:1,tools:["Claude","GitHub Actions","Playwright","Supabase"],
+ pitch:"A reusable quality-control tester that checks my apps automatically and reports what broke.",
+ problem:"As my apps grew, testing every change by hand on a phone was slow, and bugs slipped through.",
+ built:"A generic test engine where each app supplies its own test plan. It runs on GitHub Actions with Playwright at iPhone screen size, against a throwaway Supabase database with fake accounts, and writes a plain-English report with a \"since last run\" section. In its proof run it caught 4 of 5 deliberately planted bugs with zero false alarms across three runs of the working app, and it found a real wording bug along the way. Next: testing a photo-to-inventory feature with set accuracy targets, then an AI challenger.",
+ impact:"Catches bugs before my family or friends do, and gives every app the same repeatable safety check.",
+ plain:"A robot tester that clicks through my apps like a person would and tells me what's broken."},
 {t:"Nemethy Super Bowl App",c:"Future",tools:[],
  pitch:"Live prop bets and squares for our Super Bowl party, with winners calculated automatically in real time.",
  problem:"Our Super Bowl prop bets and squares for about 90 people were run by hand, which cost my wife and me hours during the game itself, and results only came out after it ended.",
@@ -93,6 +99,6 @@ window.PROJECTS=[
 window.STAGES=[
 {n:"AI as assistant",from:0,d:"Using AI to run my day: prioritizing work across channels and automating the monitoring I used to do by hand.",pd:"I started by letting AI handle my busywork: sorting my day and watching spreadsheets for me."},
 {n:"AI as builder",from:4,d:"Shipping my first deployed app, built and released through GitHub into company Slack.",pd:"I built my first real app that other people at work used."},
-{n:"AI-driven development",from:8,d:"Prototyping in Amazon Quick, building in Kiro with Firebase, following the AI-DLC methodology.",pd:"Now I design and build full apps with AI, at work and at home."}
+{n:"AI-driven development",from:8,d:"Prototyping in Amazon Quick, building in Kiro with Firebase, following the AI-DLC methodology. In December 2026, migrated several apps off Google Apps Script onto GitHub, Firebase and a Supabase (Postgres) database.",pd:"Now I design and build full apps with AI, at work and at home."}
 ];
-window.TOOLKIT=[["Claude","Mar 2026","Daily planning, building, and challenging my thinking"],["Google Apps Script","Mar 2026","Automations and the Upkeepr app"],["GitHub","May 2026","Building and deploying the Slack app"],["Amazon Quick","Sep 2026","Prototypes and requirements"],["Kiro","Sep 2026","AI-assisted app development"],["Firebase","Sep 2026","Push notifications across five apps, plus real-time league chat"],["AI-DLC methodology","Sep 2026","A structured AI development lifecycle"]];
+window.TOOLKIT=[["Claude","Mar 2026","Daily planning, building, and challenging my thinking"],["Google Apps Script","Mar 2026","Automations and the Upkeepr app"],["GitHub","May 2026","Building and deploying the Slack app"],["Amazon Quick","Sep 2026","Prototypes and requirements"],["Kiro","Sep 2026","AI-assisted app development"],["Firebase","Sep 2026","Push notifications across five apps, plus real-time league chat"],["AI-DLC methodology","Sep 2026","A structured AI development lifecycle"],["Supabase","Dec 2026","Postgres database for apps moved off Apps Script, and test data for QC Agent"]];
