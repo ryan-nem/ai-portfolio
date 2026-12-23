@@ -1,6 +1,8 @@
 // Portfolio content. To add a project, copy one entry in PROJECTS and edit it.
 // Screenshots: add frame:"browser" for desktop screenshots (default is a phone frame).
 // Screenshots: add shots:["shots/name-1.png", ...] to a project to give its card a "See it" flip side.
+// A shot can also be a silent video ending in .mp4; the first picture in the list is its cover.
+// newTools: tools from the list to mark "New" on the card.
 // Chart position "m" counts months from Jan 2026 (Jan 2027 = 12). Stats, dates and the chart update themselves.
 window.SITE={buildingSince:"2026-03"};
 // Fields: t title, c category (Work | Personal | Future), s stage (1-3), m month position on the chart
@@ -81,6 +83,12 @@ window.PROJECTS=[
  built:"A Home Screen app for iPhone and Android, hosted on GitHub Pages and launched before the 2026 NFL season. All data and rules (player identity, wager caps, kickoff locks, bankroll limits, grading) live in a Google Apps Script backend that checks each player's private link on every request, so the public app files hold no secrets. Firebase sends push notifications, and a Firebase-powered league chat is being added.",
  impact:"Keeps a group of busy friends engaged week to week. Three players this season, expanding to 8 to 10 for 2027.",
  plain:"A phone app for our football league's friendly betting game. It tracks everyone's picks and pretend bankroll, locks bets at kickoff, and scores the results automatically."},
+{t:"Santa Tracker",shots:["shots/santa-demo.mp4","shots/santa-1.jpg","shots/santa-2.jpg","shots/santa-3.jpg","shots/santa-4.jpg"],c:"Personal",s:3,m:11.75,tools:["Claude Code","Leaflet","Esri map tiles","GitHub","GitHub Pages"],newTools:["Claude Code","Leaflet","Esri map tiles"],
+ pitch:"A Christmas Eve map that follows Santa around the world, with a countdown for every house in our family.",
+ problem:"Our family is spread across several time zones, so \"when does Santa get here?\" has a different answer at every house.",
+ built:"A web app that works out Santa's position from a timed route of 44 stops and moves him across a live map. Each family house has its own arrival countdown, and a replay shows the whole trip. It also has a TV mode for casting and an Easy Read mode with larger text. I ask for changes in plain English from my phone. Claude Code edits and tests the code and opens a pull request, and GitHub Pages publishes it about a minute after I approve.",
+ privacy:"House pins are city-level, never exact addresses, and the site asks search engines not to list it. The video and pictures here use made-up houses.",
+ plain:"A Christmas Eve map that shows our family where Santa is right now and when he'll reach each house."},
 {t:"QC Agent",c:"Personal",s:3,m:11.55,wip:1,tools:["Claude","GitHub Actions","Playwright","Supabase"],
  pitch:"A reusable quality-control tester that checks my apps automatically and reports what broke.",
  problem:"As my apps grew, testing every change by hand on a phone was slow, and bugs slipped through.",
@@ -101,4 +109,4 @@ window.STAGES=[
 {n:"AI as builder",from:4,d:"Shipping my first deployed app, built and released through GitHub into company Slack.",pd:"I built my first real app that other people at work used."},
 {n:"AI-driven development",from:8,d:"Prototyping in Amazon Quick, building in Kiro with Firebase, following the AI-DLC methodology. In December 2026, migrated several apps off Google Apps Script onto GitHub, Firebase and a Supabase (Postgres) database.",pd:"Now I design and build full apps with AI, at work and at home."}
 ];
-window.TOOLKIT=[["Claude","Mar 2026","Daily planning, building, and challenging my thinking"],["Google Apps Script","Mar 2026","Automations and the Upkeepr app"],["GitHub","May 2026","Building and deploying the Slack app"],["Amazon Quick","Sep 2026","Prototypes and requirements"],["Kiro","Sep 2026","AI-assisted app development"],["Firebase","Sep 2026","Push notifications across five apps, plus real-time league chat"],["AI-DLC methodology","Sep 2026","A structured AI development lifecycle"],["Supabase","Dec 2026","Postgres database for apps moved off Apps Script, and test data for QC Agent"]];
+window.TOOLKIT=[["Claude","Mar 2026","Daily planning, building, and challenging my thinking"],["Google Apps Script","Mar 2026","Automations and the Upkeepr app"],["GitHub","May 2026","Building and deploying the Slack app"],["Amazon Quick","Sep 2026","Prototypes and requirements"],["Kiro","Sep 2026","AI-assisted app development"],["Firebase","Sep 2026","Push notifications across five apps, plus real-time league chat"],["AI-DLC methodology","Sep 2026","A structured AI development lifecycle"],["Supabase","Dec 2026","Postgres database for apps moved off Apps Script, and test data for QC Agent"],["Claude Code","Nov 2026","Writes, tests and ships code changes I ask for from my phone"],["Leaflet","Dec 2026","Open-source interactive map in the Santa Tracker"],["Esri map tiles","Dec 2026","World map background in the Santa Tracker"]];

@@ -74,7 +74,7 @@ svg text{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;strok
 .browser .reel img{object-fit:contain;object-position:center top;background:#fff}
 .reel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
-.reel img{flex:none;width:100%;height:100%;object-fit:cover;object-position:top;scroll-snap-align:start}
+.reel img,.reel video{flex:none;width:100%;height:100%;display:block;object-fit:cover;object-position:top;scroll-snap-align:start}
 .car{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;min-height:0}
 .back .car{flex:1}
 .nav{flex:none;display:flex;align-items:center;gap:10px}
@@ -116,6 +116,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .dl{display:grid;gap:14px;margin-top:16px}
 .dl div{border-left:3px solid var(--mag);padding-left:12px}
 .dl h4{margin:0 0 2px;font-size:14px;color:var(--mag)}
+.newtool{color:var(--mag);font-weight:600}.newtool em,.tag.new{font-style:normal;font-size:11px;font-weight:600;background:var(--mag);color:var(--bg);padding:1px 7px;border-radius:999px;margin-left:2px;white-space:nowrap}
 @media(max-width:600px){nav a{font-size:14px}.fig{min-height:300px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -185,9 +186,13 @@ const stageRange=k=>{const a=ST[k].from,b=ST[k+1]?ST[k+1].from-1:null;
  if(b==null)return `${mLabel(a)} – now`;
  return ya===yb?`${MO[a%12]} – ${MO[b%12]} ${ya}`:`${mLabel(a)} – ${mLabel(b)}`;};
 const monIco='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M6 14h4M8 11.5V14"/></svg>';
-function car(p,sh){
+const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+// A shot ending in .mp4 is a silent, looping video. It plays while its card or write-up is open.
+const isVid=u=>/\.mp4$/i.test(u);
+function vids(root,on){root.querySelectorAll("video").forEach(v=>{if(on&&!still())v.play().catch(()=>{});else v.pause();});}
+function car(p,sh,controls){
  const fr=p.frame==="browser"?`<div class="browser"><div class="bar"><i></i><i></i><i></i></div>`:`<div class="phone">`;
- const imgs=sh.map((u,k)=>`<img src="${esc(u)}" alt="${esc(p.t)} screen ${k+1}" loading="lazy">`).join("");
+ const imgs=sh.map((u,k)=>isVid(u)?`<video src="${esc(u)}" poster="${esc(sh.find(x=>!isVid(x))||"")}" muted loop playsinline preload="none"${controls||still()?" controls":""} aria-label="${esc(p.t)} video demo"></video>`:`<img src="${esc(u)}" alt="${esc(p.t)} screen ${k+1}" loading="lazy">`).join("");
  const nav=sh.length>1?`<div class="nav"><button class="arr prev" aria-label="Previous screen" disabled>‹</button><div class="dots">${sh.map((_,k)=>`<button class="${k?"":"on"}" data-k="${k}" aria-label="Screen ${k+1}"></button>`).join("")}</div><button class="arr next" aria-label="Next screen">›</button></div>`:"";
  return `<div class="car">${fr}<div class="reel">${imgs}</div></div>${nav}</div>`;
 }
@@ -201,6 +206,9 @@ function wire(root){
 function go(btn){const c=btn.closest(".car"),r=c.querySelector(".reel"),w=r.clientWidth,k=Math.round(r.scrollLeft/Math.max(1,w));
  const t=btn.dataset.k!=null?+btn.dataset.k:btn.classList.contains("prev")?k-1:k+1;
  r.scrollTo({left:Math.max(0,Math.min(r.children.length-1,t))*w,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+const toolList=(p,sep)=>p.tools.map(t=>(p.newTools||[]).includes(t)?`<span class="newtool">${esc(t)} <em>New</em></span>`:esc(t)).join(sep);
+// Toolkit entries show "New" in the month they start and the month after.
+const isNew=t=>{const [mo,y]=t[1].split(" "),d=Math.floor(NOW)-((+y-2026)*12+MO.indexOf(mo));return d>=0&&d<2;};
 const phoneIco='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="1.5" width="8" height="13" rx="2"/><path d="M7 12.2h2"/></svg>';
 
 function lede(){$("lede").textContent=`Ten years of HR leadership in aerospace manufacturing and aviation software. Since ${MOL[since[1]-1]} ${since[0]} I've moved from using AI to designing and shipping AI tools for HR and home.`;}
@@ -228,7 +236,7 @@ function grid(){
     <div class="meta"><span class="tag">${esc(p.c)}</span>${p.s?`<span class="tag s${p.s}">${SN[p.s]}</span>`:""}</div>
     <h3>${esc(p.t)}</h3>
     <p>${esc(p.pitch)}</p>
-    ${p.tools.length?`<div class="tools">${esc(p.tools.join(" · "))}</div>`:""}
+    ${p.tools.length?`<div class="tools">${toolList(p," · ")}</div>`:""}
    </div>
    ${sh?`<div class="face back" aria-hidden="true">${car(p,sh)}</div>`:""}
   </div></article>`;}).join("");
@@ -238,7 +246,7 @@ function grid(){
 function flip(card){
  const on=card.classList.toggle("flip");
  const b=card.querySelector(".see span");if(b)b.textContent=on?"Back":"See it";
- const back=card.querySelector(".back");if(back)back.setAttribute("aria-hidden",!on);
+ const back=card.querySelector(".back");if(back){back.setAttribute("aria-hidden",!on);vids(back,on);}
 }
 let taught=false,io=null;
 function teach(){
@@ -255,7 +263,7 @@ function stages(){
   return `<div class="stage"><span class="when">${esc(stageRange(k))}</span><h3>${k+1}. ${esc(s.n)}</h3><p>${esc(s.d)}</p>${ps?`<ul>${ps}</ul>`:""}</div>`;}).join("");
 }
 function tools(){
- $("tools").innerHTML=TL.map(t=>`<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span><small>${esc(t[2])}</small></li>`).join("");
+ $("tools").innerHTML=TL.map(t=>`<li><b>${esc(t[0])}${isNew(t)?` <span class="tag new">New</span>`:""}</b><span>${esc(t[1])}</span><small>${esc(t[2])}</small></li>`).join("");
 }
 function open(i){
  const p=P[i];
@@ -263,12 +271,12 @@ function open(i){
  const sh=Array.isArray(p.shots)?p.shots:[];
  $("dbody").innerHTML=`<div class="meta"><span class="tag">${esc(p.c)}</span>${p.s?`<span class="tag s${p.s}">${SN[p.s]}</span>`:""}</div>
   <h2 id="dt" style="margin-top:10px">${esc(p.t)}</h2><p style="color:var(--mut)">${esc(p.pitch)}</p>
-  ${sh.length?car(p,sh):""}
+  ${sh.length?car(p,sh,true):""}
   <div class="dl">${rows.length?rows.map(r=>`<div><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div>`).join(""):`<p class="wip">Full write-up in progress.</p>`}</div>
-  ${p.tools.length?`<p class="tools" style="margin-top:18px">Built with ${esc(p.tools.join(", "))}</p>`:""}`;
- wire($("dbody"));$("ov").classList.add("on");$("x").focus();
+  ${p.tools.length?`<p class="tools" style="margin-top:18px">Built with ${toolList(p,", ")}</p>`:""}`;
+ vids($("grid"),false);wire($("dbody"));vids($("dbody"),true);$("ov").classList.add("on");$("x").focus();
 }
-function close(){$("ov").classList.remove("on");}
+function close(){$("ov").classList.remove("on");vids($("dbody"),false);}
 
 // chart: spans Jan 2026 to the end of the current month, so it compresses as time passes
 const svg=$("climb"),fig=$("fig");
