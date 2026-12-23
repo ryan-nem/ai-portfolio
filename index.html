@@ -77,6 +77,7 @@ svg text{font:500 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;strok
 .reel img,.reel video{flex:none;width:100%;height:100%;display:block;object-fit:cover;object-position:top;scroll-snap-align:start}
 .car{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;min-height:0}
 .back .car{flex:1}
+.car .shotnote{flex:none;margin:0;font-size:13px;line-height:1.3;color:var(--mut);text-align:center}
 .nav{flex:none;display:flex;align-items:center;gap:10px}
 .nav button.arr{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
 .nav button.arr:disabled{opacity:.35;cursor:default}
@@ -194,7 +195,7 @@ function car(p,sh,controls){
  const fr=p.frame==="browser"?`<div class="browser"><div class="bar"><i></i><i></i><i></i></div>`:`<div class="phone">`;
  const imgs=sh.map((u,k)=>isVid(u)?`<video src="${esc(u)}" poster="${esc(sh.find(x=>!isVid(x))||"")}" muted loop playsinline preload="none"${controls||still()?" controls":""} aria-label="${esc(p.t)} video demo"></video>`:`<img src="${esc(u)}" alt="${esc(p.t)} screen ${k+1}" loading="lazy">`).join("");
  const nav=sh.length>1?`<div class="nav"><button class="arr prev" aria-label="Previous screen" disabled>‹</button><div class="dots">${sh.map((_,k)=>`<button class="${k?"":"on"}" data-k="${k}" aria-label="Screen ${k+1}"></button>`).join("")}</div><button class="arr next" aria-label="Next screen">›</button></div>`:"";
- return `<div class="car">${fr}<div class="reel">${imgs}</div></div>${nav}</div>`;
+ return `<div class="car">${fr}<div class="reel">${imgs}</div></div>${p.note?`<p class="shotnote">${esc(p.note)}</p>`:""}${nav}</div>`;
 }
 function wire(root){
  root.querySelectorAll(".car").forEach(c=>{const r=c.querySelector(".reel");
